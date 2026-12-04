@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { writable } from 'svelte/store';
 
@@ -115,7 +116,7 @@
 
 	let socket: WebSocket;
 	let payloads = writable<WebSocketData[]>([]);
-	if (typeof WebSocket !== 'undefined') {
+	if (browser) {
 		// Make this a singleton?
 		socket = new WebSocket('ws://10.0.1.177:5555');
 		socket.addEventListener('open', () => {

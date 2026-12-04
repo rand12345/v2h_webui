@@ -11,6 +11,7 @@
 
  -->
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { RangeSlider } from '@skeletonlabs/skeleton';
 	import { ListBoxItem, ListBox } from '@skeletonlabs/skeleton';
 	import { tableMapperValues } from '@skeletonlabs/skeleton';
@@ -118,7 +119,7 @@
 		// {"cmd": {"SetMode": {"Discharge" : {amps: 10, soc_limit: 30, eco: null}}
 		socket.send(JSON.stringify(chargePayload));
 	}
-	if (typeof WebSocket !== 'undefined') {
+	if (browser) {
 		// Make this a singleton?
 		socket = new WebSocket('ws://10.0.1.177:5555');
 		socket.addEventListener('open', () => {
